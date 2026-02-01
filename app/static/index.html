@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsightLoop Pro | Advanced NLP Analytics</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="glass-bg">
+        <div class="sphere sphere-1"></div>
+        <div class="sphere sphere-2"></div>
+        <div class="sphere sphere-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>InsightLoop <span class="highlight">Intelligence</span></h1>
+            <p>Unleash the power of AI-driven sentiment analysis and feedback prioritization in real-time.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Input & Selection Column -->
+            <section class="input-section">
+                <!-- API Info Card -->
+                <div class="card">
+                    <div class="input-group">
+                        <label><i data-lucide="key" style="width: 14px;"></i> System API Auth</label>
+                        <input type="password" id="apiKey" class="styled-input" readonly>
+                    </div>
+
+                    <div class="input-group" style="margin-top: 1.5rem;">
+                        <label><i data-lucide="list-filter" style="width: 14px;"></i> Live Feedback Queue</label>
+                        <div id="dbList" class="db-list">
+                            <div class="db-item">
+                                <i data-lucide="loader-2" class="pulse"></i>
+                                Initializing stream...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add New & View Card -->
+                <div class="card">
+                    <div class="input-group">
+                        <label><i data-lucide="message-square-plus" style="width: 14px;"></i> Inject New
+                            Feedback</label>
+                        <div style="display: flex; gap: 0.75rem;">
+                            <input type="text" id="newFeedbackText" class="styled-input" style="flex: 1;"
+                                placeholder="Enter customer voice...">
+                            <button onclick="submitNewRaw()" class="btn-icon">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-group"
+                        style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.5rem;">
+                        <label><i data-lucide="eye" style="width: 14px;"></i> Selected Insight</label>
+                        <div id="feedbackInputContainer">
+                            <p id="feedbackDisplay"
+                                style="color: var(--text-secondary); font-style: italic; font-size: 0.9rem;">
+                                Select a ticket from the queue to analyze...
+                            </p>
+                            <!-- Hidden textarea to keep JS working or I'll update JS -->
+                            <textarea id="feedbackInput" style="display: none;"></textarea>
+                        </div>
+                    </div>
+
+                    <button id="analyzeBtn" onclick="analyzeFeedback()" class="btn-primary" style="margin-top: 1.5rem;">
+                        Execute Analysis
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Column -->
+            <section id="analysisPanel" class="analysis-panel">
+                <div class="card" style="height: 100%;">
+                    <div class="metrics-grid">
+                        <div class="metric-pill">
+                            <h4><i data-lucide="heart" style="width: 12px;"></i> Sentiment</h4>
+                            <div id="sentimentValue" class="value">-</div>
+                        </div>
+                        <div class="metric-pill">
+                            <h4><i data-lucide="zap" style="width: 12px;"></i> AI Priority</h4>
+                            <div id="priorityValue" class="value">-</div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="height: 320px; background: rgba(0,0,0,0.1); border-radius: 20px; padding: 1.5rem; margin-bottom: 2rem;">
+                        <canvas id="analyticsChart"></canvas>
+                    </div>
+
+                    <div class="action-box">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <span
+                                style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-secondary);">Insight
+                                Report</span>
+                            <span id="issueValue" style="font-size: 0.8rem; font-weight: 600; color: #fff;"></span>
+                        </div>
+                        <h4><i data-lucide="check-circle-2"></i> Intelligence Verdict</h4>
+                        <p id="actionValue">Predicting recommended actions based on sentiment vectors...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

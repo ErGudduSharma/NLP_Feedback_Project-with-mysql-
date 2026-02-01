@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+scikit-learn
+pandas
+numpy
+nltk
+joblib
+requests
+pytest
+httpx
+sqlalchemy
+textblob
+pymysql
+python-dotenv

@@ -1,0 +1,153 @@
+# 🗓️ 6-Day TAT Plan: Intelligent Customer Feedback Analysis System
+
+This document tracks the execution of the project over a 6-day turnaround time, covering problem understanding to deployment.
+
+---
+
+## 🔹 Day 1 – Problem Understanding & Data Preparation
+**Goals:**
+- [x] Fully understand the business problem
+- [x] Prepare project structure
+- [x] Prepare sample data
+
+**Work Done:**
+- [x] Finalized problem scope (Sentiment: POS/NEG, Issue: Payment/Tech/Access, Priority: High/Med/Low)
+- [x] Created project folder structure in VS Code (`app/`, `data/`, `models/`, `notebooks/`)
+- [x] Defined input/output contract for APIs (via `schemas.py`)
+- [x] Prepared sample feedback dataset (`data/sample_feedback.csv`)
+
+**Deliverables:**
+- ✔ Clear problem definition
+- ✔ Sample dataset ready
+- ✔ Project folder structure
+
+---
+
+## 🔹 Day 2 – NLP Text Preprocessing Pipeline
+**Goals:**
+- [x] Clean and normalize raw text
+- [x] Build reusable preprocessing functions
+
+**Work Done:**
+- [x] Implemented text cleaning (lowercase, punctuation removal)
+- [x] Removed stopwords
+- [x] Implemented Tokenization & Lemmatization
+- [x] Tested preprocessing on sample feedback
+
+**files:**
+- `app/services/text_preprocessing.py`
+
+**Deliverables:**
+- ✔ NLP preprocessing module
+- ✔ Cleaned text samples
+- ✔ Verified output consistency
+
+---
+
+## 🔹 Day 3 – Feature Engineering & Model Training
+**Goals:**
+- [x] Convert text into numerical features
+- [x] Train sentiment classification models
+
+**Work Done:**
+- [x] Applied TF-IDF vectorization
+- [x] Split data into train/test
+- [x] Trained ML models (Logistic Regression, etc.)
+- [x] Evaluated models (Accuracy, Precision/Recall)
+- [x] Selected and saved best model (`models/sentiment_model.pkl`, `models/tfidf_vectorizer.pkl`)
+
+**Files:**
+- `notebooks/model_training.py` (or .ipynb)
+- `models/*.pkl`
+
+**Deliverables:**
+- ✔ Trained sentiment model
+- ✔ Model evaluation results
+- ✔ Saved model artifact
+
+---
+
+## 🔹 Day 4 – Issue Categorization & Priority Logic
+**Goals:**
+- [x] Add business intelligence on top of ML
+
+**Work Done:**
+- [x] Defined issue categories (Payment, Access, Technical, General)
+- [x] Implemented keyword/rule-based categorization (`IssueDetector`)
+- [x] Combined sentiment + issue type to assign priority (`PriorityEngine`)
+- [x] Defined recommended actions
+
+**Files:**
+- `app/services/issue_detector.py`
+- `app/services/priority_engine.py`
+
+**Deliverables:**
+- ✔ Issue classification logic
+- ✔ Priority scoring rules
+- ✔ Action recommendation mapping
+
+---
+
+## 🔹 Day 5 – REST API Development (FastAPI)
+**Goals:**
+- [x] Expose ML + NLP pipeline as APIs
+
+**Work Done:**
+- [x] Built FastAPI app structure (`app/main.py`)
+- [x] Created `/feedback/analyze` endpoint
+- [x] Integrated preprocessing, model prediction, and logic
+- [x] Added request validation (Pydantic models in `schemas.py`)
+- [x] Added basic error handling
+
+**Deliverables:**
+- ✔ Working REST API
+- ✔ Clean API responses
+- ✔ Local API running successfully
+
+---
+
+## 🔹 Day 6 – API Testing, Validation & Documentation
+**Goals:**
+- [x] Ensure reliability and finalize documentation
+
+**Work Done:**
+- [x] Test APIs (Valid/Invalid inputs, edge cases)
+- [x] Fix bugs and optimize response
+- [x] Write project documentation (`README.md`)
+- [x] Prepare example API requests & responses (`tests/` or manual Postman)
+
+**Files:**
+- `README.md`
+- `tests/test_api.py` (optional automated tests)
+
+**Deliverables:**
+- ✔ Postman collection / Test Scripts
+- ✔ Final documentation
+- ✔ Production-ready local project
+---
+
+## 🔹 Day 7 – Database Modernization & Live Execution
+**Goals:**
+- [x] Integrate MySQL for both training and live analysis
+- [x] Eliminate CSV dependencies and manual input redundancy
+- [x] Streamline UI for database-driven workflow
+
+**Work Done:**
+- [x] Created `raw_feedback` table for input queue
+- [x] Removed CSV seeding logic and deleted `sample_feedback.csv`
+- [x] Updated model training script to use SQL queries ONLY
+- [x] Implemented Persistent Feedback Queue in Frontend
+- [x] Refactored `app/database.py` for clean initialization
+- [x] Disabled manual entry in UI to enforce database-driven process
+
+**Files Modified/Deleted:**
+- `app/database.py` (Cleaned)
+- `data/sample_feedback.csv` (Deleted)
+- `feedback.db` (Deleted)
+- `app/static/index.html` (UI simplified)
+- `app/static/script.js` (Logic refactored)
+
+**Deliverables:**
+- ✔ Fully dynamic, database-driven feedback system
+- ✔ Clean, production-ready codebase without local file dependencies
+- ✔ Optimized UI for real-time feedback processing
